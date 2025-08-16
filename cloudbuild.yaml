@@ -1,0 +1,17 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args: [
+    'build',
+    '--build-arg', 'BASE_IMAGE_LOCATION=${_LOCATION}',
+    '--build-arg', 'PROJECT_ID=${_PROJECT_ID}',
+    '--build-arg', 'REPOSITORY_ID=${_REPOSITORY_ID}',
+    '-t', '${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_REPOSITORY_ID}/storage-to-pubsub:${_TAG}',
+    '-f', 'Dockerfile',
+    '.'
+  ]
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', '${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_REPOSITORY_ID}/storage-to-pubsub:${_TAG}']
+images:
+- '${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_REPOSITORY_ID}/storage-to-pubsub:${_TAG}'
+options:
+  logging: CLOUD_LOGGING_ONLY
